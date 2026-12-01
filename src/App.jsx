@@ -1,42 +1,30 @@
-import { useMemo, useRef, useState } from "react";
-
+import { BrowserRouter, NavLink, Route, Routes, useParams } from "react-router-dom";
+import UseMemoExample from "./COMPONENTS/useMemoExample.jsx";
 import "./App.css";
 
+function Home() {
+    return <main>HOME</main>;
+}
+function Customer() {
+    const { name } = useParams();
+    return <h1>Hello, {name}</h1>;
+}
+
 function App() {
-    const [selected, setSelected] = useState(0);
-    const counter = useRef(0);
-    const [other, setOther] = useState(0);
-
-    const costlyFunction = useMemo(() => {
-        for (let i = 0; i < 2_000_000_000; i++) {
-            // Simulate a costly operation
-        }
-        counter.current += 1;
-
-        return selected * 2;
-    }, [selected]);
-
-    const costlyResult = useMemo(() => {
-        return costlyFunction();
-    }, [selected]);
-
     return (
-        <>
-            <p>
-                Selected: {selected}
-                <br />
-                Result: {costlyResult}
-                <br />
-                Other: {other}
-                <br />
-                Counter: {counter.current}
-            </p>
+        <BrowserRouter>
+            <header>
+                <NavLink to="/">Home</NavLink>
+                <NavLink to="/useMemo">UseMemo</NavLink>
+                <NavLink to="/customer/Anyad">useParams</NavLink>
+            </header>
 
-            <button onClick={() => setSelected(1)}>1</button>
-            <button onClick={() => setSelected(2)}>2</button>
-            <button onClick={() => setSelected(3)}>3</button>
-            <button onClick={() => setOther(other + 1)}>Update other state</button>
-        </>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/useMemo" element={<UseMemoExample />} />
+                <Route path="/customer/:name" element={<Customer />} />
+            </Routes>
+        </BrowserRouter>
     );
 }
 
